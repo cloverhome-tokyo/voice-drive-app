@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6feb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="録音保存">
+  <title>録音保存</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>録音保存</h1>
+    <button id="signInBtn" class="ghost" type="button">Googleにサインイン</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>保存先フォルダ</h2>
+      <p id="folderName" class="muted">未選択</p>
+      <button id="pickFolderBtn" class="secondary" type="button">Googleドライブからフォルダを選ぶ</button>
+    </section>
+
+    <section class="card">
+      <h2>区分</h2>
+      <div class="seg" role="radiogroup" aria-label="区分">
+        <label><input type="radio" name="kubun" value="会社" checked><span>会社</span></label>
+        <label><input type="radio" name="kubun" value="現場"><span>現場</span></label>
+      </div>
+    </section>
+
+    <section class="card rec">
+      <div id="timer" class="timer">00:00:00</div>
+      <button id="recBtn" class="rec-btn" type="button" aria-label="録音開始／停止"></button>
+      <p id="recState" class="muted">ボタンを押して録音を開始</p>
+    </section>
+
+    <section class="card" id="previewCard" hidden>
+      <h2>録音の確認</h2>
+      <audio id="preview" controls></audio>
+      <div class="row">
+        <button id="discardBtn" class="ghost" type="button">破棄</button>
+        <button id="saveBtn" class="primary" type="button">保存する</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>送信待ち <span id="queueCount">0</span>件</h2>
+      <ul id="queueList" class="list"></ul>
+      <button id="retryBtn" class="secondary" type="button">今すぐ送信</button>
+    </section>
+
+    <p id="toast" class="toast" role="status" hidden></p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://apis.google.com/js/api.js" async defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
